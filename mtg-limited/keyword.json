@@ -133,17 +133,70 @@
     "booster": {
       "bonusQuery": null,
       "rules": [
-        { "count": 6, "name": "Common Slots",       "pool": { "common": 1 } },
-        { "count": 3, "name": "Uncommon Slots",     "pool": { "uncommon": 1 } },
-        { "count": 1, "name": "Rare/Mythic Slot",   "pool": { "rare": 7, "mythic": 1 } },
-        { "count": 1, "name": "Land Slot",          "pool": { "basic": 1, "land": 1 } },
-        { "count": 1, "name": "Ninja Slot",         "pool": { "ninja": 1 } },
-        { "count": 1, "name": "Wildcard Slot",      "pool": { "common": 60, "uncommon": 25, "rare": 7, "mythic": 1 } },
-        { "count": 1, "name": "Foil Wildcard Slot", "pool": { "common": 60, "uncommon": 25, "rare": 7, "mythic": 1 } }
+        {
+          "count": 6,
+          "name": "Common Slots",
+          "pool": {
+            "common": 1
+          }
+        },
+        {
+          "count": 3,
+          "name": "Uncommon Slots",
+          "pool": {
+            "uncommon": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Rare/Mythic Slot",
+          "pool": {
+            "rare": 7,
+            "mythic": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Land Slot",
+          "pool": {
+            "basic": 1,
+            "land": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Ninja Slot",
+          "pool": {
+            "ninja": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Wildcard Slot",
+          "pool": {
+            "common": 60,
+            "uncommon": 25,
+            "rare": 7,
+            "mythic": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Foil Wildcard Slot",
+          "pool": {
+            "common": 60,
+            "uncommon": 25,
+            "rare": 7,
+            "mythic": 1
+          }
+        }
       ],
       "customPools": {
         "ninja": [
-          { "property": "type_line", "regex": "Ninja" }
+          {
+            "property": "type_line",
+            "regex": "Ninja"
+          }
         ]
       }
     }
@@ -151,89 +204,226 @@
   "sos": {
     "keywords": {
       "Prepared": [
-        { "property": "oracle_text", "regex": "Prepared" }
+        {
+          "property": "oracle_text",
+          "regex": "Prepared"
+        }
       ],
       "Opus": [
-        { "property": "oracle_text", "regex": "Opus" }
+        {
+          "property": "oracle_text",
+          "regex": "Opus"
+        }
       ],
       "Repartee": [
-        { "property": "oracle_text", "regex": "Repartee" }
+        {
+          "property": "oracle_text",
+          "regex": "Repartee"
+        }
       ],
       "Increment": [
-        { "property": "oracle_text", "regex": "Increment" }
+        {
+          "property": "oracle_text",
+          "regex": "Increment"
+        }
       ],
       "Converge": [
-        { "property": "oracle_text", "regex": "Converge" }
+        {
+          "property": "oracle_text",
+          "regex": "Converge"
+        }
       ],
       "Infusion": [
-        { "property": "oracle_text", "regex": "Infusion" }
+        {
+          "property": "oracle_text",
+          "regex": "Infusion"
+        }
       ],
       "Surveil": [
-        { "property": "oracle_text", "regex": "Surveil" }
+        {
+          "property": "oracle_text",
+          "regex": "Surveil"
+        }
       ],
       "Life Gain": [
-        { "property": "oracle_text", "regex": "you gain \\d+ life" },
-        { "property": "oracle_text", "regex": "if you gained life" },
-        { "property": "oracle_text", "regex": "whenever you gain life" }
+        {
+          "property": "oracle_text",
+          "regex": "you gain \\d+ life"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "if you gained life"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "whenever you gain life"
+        }
       ],
       "Instant/Sorcery": [
-        { "property": "oracle_text", "regex": "instant or sorcery spell" },
-        { "property": "oracle_text", "regex": "instant or sorcery card" }
+        {
+          "property": "oracle_text",
+          "regex": "instant or sorcery spell"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "instant or sorcery card"
+        }
       ],
       "+1/+1 Counter": [
-        { "property": "oracle_text", "regex": "\\+1/\\+1" }
+        {
+          "property": "oracle_text",
+          "regex": "\\+1/\\+1"
+        }
       ],
       "ETB Trigger": [
-        { "property": "oracle_text", "regex": "when(ever)? [^.]{0,30}enters" }
+        {
+          "property": "oracle_text",
+          "regex": "when(ever)? [^.]{0,30}enters"
+        }
       ],
       "Copy Spell": [
-        { "property": "oracle_text", "regex": "cast a copy" },
-        { "property": "oracle_text", "regex": "copy of [^.]{0,20}spell" },
-        { "property": "oracle_text", "regex": "copy target" }
+        {
+          "property": "oracle_text",
+          "regex": "cast a copy"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "copy of [^.]{0,20}spell"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "copy target"
+        }
       ],
       "Flashback": [
-        { "property": "oracle_text", "regex": "Flashback" }
+        {
+          "property": "oracle_text",
+          "regex": "Flashback"
+        }
       ],
       "Graveyard": [
-        { "property": "oracle_text", "regex": "from your graveyard" },
-        { "property": "oracle_text", "regex": "into your graveyard" }
+        {
+          "property": "oracle_text",
+          "regex": "from your graveyard"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "into your graveyard"
+        }
       ],
       "Leaves Graveyard": [
-        { "property": "oracle_text", "regex": "leaves? your graveyard" }
+        {
+          "property": "oracle_text",
+          "regex": "leaves? your graveyard"
+        }
       ],
       "Fractal": [
-        { "property": "type_line", "regex": "Fractal" },
-        { "property": "oracle_text", "regex": "Fractal" }
+        {
+          "property": "type_line",
+          "regex": "Fractal"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "Fractal"
+        }
       ],
       "Wizard": [
-        { "property": "type_line", "regex": "Wizard" }
+        {
+          "property": "type_line",
+          "regex": "Wizard"
+        }
       ],
       "Warlock": [
-        { "property": "type_line", "regex": "Warlock" }
+        {
+          "property": "type_line",
+          "regex": "Warlock"
+        }
       ],
       "Cleric": [
-        { "property": "type_line", "regex": "Cleric" }
+        {
+          "property": "type_line",
+          "regex": "Cleric"
+        }
       ],
       "Sorcerer": [
-        { "property": "type_line", "regex": "Sorcerer" }
+        {
+          "property": "type_line",
+          "regex": "Sorcerer"
+        }
       ],
       "Druid": [
-        { "property": "type_line", "regex": "Druid" }
+        {
+          "property": "type_line",
+          "regex": "Druid"
+        }
       ],
       "Bard": [
-        { "property": "type_line", "regex": "Bard" }
+        {
+          "property": "type_line",
+          "regex": "Bard"
+        }
       ]
     },
     "booster": {
       "bonusQuery": "set:soa",
       "rules": [
-        { "count": 6, "name": "Common Slots",          "pool": { "common": 1 } },
-        { "count": 3, "name": "Uncommon Slots",        "pool": { "uncommon": 1 } },
-        { "count": 1, "name": "Rare/Mythic Slot",      "pool": { "rare": 7, "mythic": 1 } },
-        { "count": 1, "name": "Land Slot",             "pool": { "basic": 1, "land": 1 } },
-        { "count": 1, "name": "Mythic Archive Slot",   "pool": { "spg": 1 } },
-        { "count": 1, "name": "Wildcard Slot",         "pool": { "common": 60, "uncommon": 25, "rare": 7, "mythic": 1 } },
-        { "count": 1, "name": "Foil Wildcard Slot",    "pool": { "common": 60, "uncommon": 25, "rare": 7, "mythic": 1 } }
+        {
+          "count": 6,
+          "name": "Common Slots",
+          "pool": {
+            "common": 1
+          }
+        },
+        {
+          "count": 3,
+          "name": "Uncommon Slots",
+          "pool": {
+            "uncommon": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Rare/Mythic Slot",
+          "pool": {
+            "rare": 7,
+            "mythic": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Land Slot",
+          "pool": {
+            "basic": 1,
+            "land": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Mythic Archive Slot",
+          "pool": {
+            "spg": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Wildcard Slot",
+          "pool": {
+            "common": 60,
+            "uncommon": 25,
+            "rare": 7,
+            "mythic": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Foil Wildcard Slot",
+          "pool": {
+            "common": 60,
+            "uncommon": 25,
+            "rare": 7,
+            "mythic": 1
+          }
+        }
       ]
     }
   },
@@ -455,92 +645,296 @@
     "booster": {
       "bonusQuery": "set:mar date:2026-06-26",
       "rules": [
-        { "count": 6, "name": "Common Slots",        "pool": { "common": 1 } },
-        { "count": 1, "name": "Source Material Slot", "pool": { "common": 23, "spg": 1 } },
-        { "count": 3, "name": "Uncommon Slots",       "pool": { "uncommon": 1 } },
-        { "count": 1, "name": "Rare/Mythic Slot",     "pool": { "rare": 82, "mythic": 18 } },
-        { "count": 1, "name": "Land Slot",            "pool": { "basic": 4, "land": 1 } },
-        { "count": 1, "name": "Wildcard Slot",        "pool": { "common": 60, "uncommon": 25, "rare": 7, "mythic": 1 } },
-        { "count": 1, "name": "Foil Wildcard Slot",   "pool": { "common": 60, "uncommon": 25, "rare": 7, "mythic": 1 } }
+        {
+          "count": 6,
+          "name": "Common Slots",
+          "pool": {
+            "common": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Source Material Slot",
+          "pool": {
+            "common": 23,
+            "spg": 1
+          }
+        },
+        {
+          "count": 3,
+          "name": "Uncommon Slots",
+          "pool": {
+            "uncommon": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Rare/Mythic Slot",
+          "pool": {
+            "rare": 82,
+            "mythic": 18
+          }
+        },
+        {
+          "count": 1,
+          "name": "Land Slot",
+          "pool": {
+            "basic": 4,
+            "land": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Wildcard Slot",
+          "pool": {
+            "common": 60,
+            "uncommon": 25,
+            "rare": 7,
+            "mythic": 1
+          }
+        },
+        {
+          "count": 1,
+          "name": "Foil Wildcard Slot",
+          "pool": {
+            "common": 60,
+            "uncommon": 25,
+            "rare": 7,
+            "mythic": 1
+          }
+        }
       ]
     }
   },
   "hob": {
     "keywords": {
       "WU Humans — Draw Two": [
-        { "property": "type_line", "regex": "Human" },
-        { "property": "oracle_text", "regex": "recruit" },
-        { "property": "oracle_text", "regex": "draw (your |their )?second card" },
-        { "property": "oracle_text", "regex": "second card each turn" },
-        { "property": "oracle_text", "regex": "drawn two or more cards" },
-        { "property": "oracle_text", "regex": "whenever you draw a card" },
-        { "property": "oracle_text", "regex": "target Human" }
+        {
+          "property": "type_line",
+          "regex": "Human"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "recruit"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "draw (your |their )?second card"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "second card each turn"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "drawn two or more cards"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "whenever you draw a card"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "target Human"
+        }
       ],
       "WR Dwarves — Storied": [
-        { "property": "type_line", "regex": "Dwarf" },
-        { "property": "oracle_text", "regex": "Storied" },
-        { "property": "oracle_text", "regex": "enduring story" },
-        { "property": "type_line", "regex": "Saga" },
-        { "property": "type_line", "regex": "Equipment" },
-        { "property": "oracle_text", "regex": "target Dwarf" }
+        {
+          "property": "type_line",
+          "regex": "Dwarf"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "Storied"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "enduring story"
+        },
+        {
+          "property": "type_line",
+          "regex": "Saga"
+        },
+        {
+          "property": "type_line",
+          "regex": "Equipment"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "target Dwarf"
+        }
       ],
       "BR Goblins — Amass / Sacrifice": [
-        { "property": "type_line", "regex": "Goblin" },
-        { "property": "oracle_text", "regex": "amass" },
-        { "property": "oracle_text", "regex": "sacrifice (a|an|another) " },
-        { "property": "oracle_text", "regex": "\\bdie(s)?," },
-        { "property": "oracle_text", "regex": "Army you control" },
-        { "property": "oracle_text", "regex": "Goblin or Orc" }
+        {
+          "property": "type_line",
+          "regex": "Goblin"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "amass"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "sacrifice (a|an|another) "
+        },
+        {
+          "property": "oracle_text",
+          "regex": "\\bdie(s)?,"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "Army you control"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "Goblin or Orc"
+        }
       ],
       "BG Beasts — Ferocious": [
-        { "property": "type_line", "regex": "Wolf" },
-        { "property": "type_line", "regex": "Bear" },
-        { "property": "type_line", "regex": "Spider" },
-        { "property": "oracle_text", "regex": "ferocious" },
-        { "property": "oracle_text", "regex": "power 4 or (greater|more)" },
-        { "property": "oracle_text", "regex": "Bear, Spider, or Wolf" }
+        {
+          "property": "type_line",
+          "regex": "Wolf"
+        },
+        {
+          "property": "type_line",
+          "regex": "Bear"
+        },
+        {
+          "property": "type_line",
+          "regex": "Spider"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "ferocious"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "power 4 or (greater|more)"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "Bear, Spider, or Wolf"
+        }
       ],
       "UG Elves — Landfall": [
-        { "property": "type_line", "regex": "Elf" },
-        { "property": "oracle_text", "regex": "landfall" },
-        { "property": "oracle_text", "regex": "a land enters" },
-        { "property": "oracle_text", "regex": "search your library for [^.]*land" },
-        { "property": "oracle_text", "regex": "target Elf" }
+        {
+          "property": "type_line",
+          "regex": "Elf"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "landfall"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "a land enters"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "search your library for [^.]*land"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "target Elf"
+        }
       ],
       "Creature Removal": [
-        { "property": "oracle_text", "regex": "destroy target creature" },
-        { "property": "oracle_text", "regex": "exile (up to \\w+ )?target (creature|nonland permanent)(?![^.]*you control)" },
-        { "property": "oracle_text", "regex": "exile all [^.]*creatures" },
-        { "property": "oracle_text", "regex": "deals \\d+ damage to (target creature|any target|another target creature|each [^.]*creature)" },
-        { "property": "oracle_text", "regex": "deals \\d+ damage divided" },
-        { "property": "oracle_text", "regex": "deals damage equal to [^.]* to (target creature|another target creature|up to (one|two|\\w+) target creature)" },
-        { "property": "oracle_text", "regex": "gets? -\\d/-\\d" },
-        { "property": "oracle_text", "regex": "creatures? (target player controls|an opponent controls) gets? -\\d" },
-        { "property": "oracle_text", "regex": "sacrifices a creature" },
-        { "property": "oracle_text", "regex": "fights? (target|another target)" },
-        { "property": "oracle_text", "regex": "puts? it on [^.]*(top|bottom) of [^.]*library" },
-        { "property": "oracle_text", "regex": "loses all abilities" },
-        { "property": "oracle_text", "regex": "doesn't untap during its controller" },
-        { "property": "oracle_text", "regex": "enchanted creature can't attack" }
+        {
+          "property": "oracle_text",
+          "regex": "destroy target creature"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "exile (up to \\w+ )?target (creature|nonland permanent)(?![^.]*you control)"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "exile all [^.]*creatures"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "deals \\d+ damage to (target creature|any target|another target creature|each [^.]*creature)"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "deals \\d+ damage divided"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "deals damage equal to [^.]* to (target creature|another target creature|up to (one|two|\\w+) target creature)"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "gets? -\\d/-\\d"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "creatures? (target player controls|an opponent controls) gets? -\\d"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "sacrifices a creature"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "fights? (target|another target)"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "puts? it on [^.]*(top|bottom) of [^.]*library"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "loses all abilities"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "doesn't untap during its controller"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "enchanted creature can't attack"
+        }
       ]
     },
     "archetype_colors": {
-      "WU Humans — Draw Two": ["W", "U"],
-      "WR Dwarves — Storied": ["W", "R"],
-      "BR Goblins — Amass / Sacrifice": ["B", "R"],
-      "BG Beasts — Ferocious": ["B", "G"],
-      "UG Elves — Landfall": ["U", "G"]
+      "WU Humans — Draw Two": [
+        "W",
+        "U"
+      ],
+      "WR Dwarves — Storied": [
+        "W",
+        "R"
+      ],
+      "BR Goblins — Amass / Sacrifice": [
+        "B",
+        "R"
+      ],
+      "BG Beasts — Ferocious": [
+        "B",
+        "G"
+      ],
+      "UG Elves — Landfall": [
+        "U",
+        "G"
+      ]
     },
     "booster": {
-      "landPool": { "basic": 1, "dual": 1 },
+      "landPool": {
+        "basic": 1,
+        "dual": 1
+      },
       "customPools": {
         "dual": [
-          { "property": "oracle_text", "regex": "Sacrifice this land: Put two \\+1/\\+1 counters on target" }
+          {
+            "property": "oracle_text",
+            "regex": "Sacrifice this land: Put two \\+1/\\+1 counters on target"
+          }
         ]
       }
     }
   },
-  "fra":   {
+  "fra": {
     "keywords": {
       "BG Garruk's — Bestiary": [
         {
@@ -746,16 +1140,280 @@
       ]
     },
     "archetype_colors": {
-      "BG Garruk's — Bestiary": ["B", "G"],
-      "BR Stingerquill — Face Burn": ["B", "R"],
-      "GU Jace's — Mastery": ["G", "U"],
-      "GW Vigorbloom — Life Gain": ["G", "W"],
-      "RG Konstrari — Mana Ramp": ["R", "G"],
-      "RW Ajani's — Army": ["R", "W"],
-      "UB Theorix — Graveyard Math": ["U", "B"],
-      "UR Chandra's — Prowess": ["U", "R"],
-      "WB Liliana's — Attrition": ["W", "B"],
-      "WU Fatehold — Surveil Aggro": ["W", "U"]
+      "BG Garruk's — Bestiary": [
+        "B",
+        "G"
+      ],
+      "BR Stingerquill — Face Burn": [
+        "B",
+        "R"
+      ],
+      "GU Jace's — Mastery": [
+        "G",
+        "U"
+      ],
+      "GW Vigorbloom — Life Gain": [
+        "G",
+        "W"
+      ],
+      "RG Konstrari — Mana Ramp": [
+        "R",
+        "G"
+      ],
+      "RW Ajani's — Army": [
+        "R",
+        "W"
+      ],
+      "UB Theorix — Graveyard Math": [
+        "U",
+        "B"
+      ],
+      "UR Chandra's — Prowess": [
+        "U",
+        "R"
+      ],
+      "WB Liliana's — Attrition": [
+        "W",
+        "B"
+      ],
+      "WU Fatehold — Surveil Aggro": [
+        "W",
+        "U"
+      ]
+    }
+  },
+  "trk": {
+    "keywords": {
+      "WU Spacecraft — Artificers": [
+        {
+          "property": "type_line",
+          "regex": "Spacecraft"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "station"
+        },
+        {
+          "property": "type_line",
+          "regex": "Artificer"
+        }
+      ],
+      "UB Dilemmas — Control": [
+        {
+          "property": "oracle_text",
+          "regex": "face a dilemma"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "dilemma"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "choose one"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "choose two"
+        }
+      ],
+      "BR Klingons — Sacrifice": [
+        {
+          "property": "type_line",
+          "regex": "Klingon"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "sacrifice"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "dies,"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "died"
+        }
+      ],
+      "RG Landfall — Away Team": [
+        {
+          "property": "oracle_text",
+          "regex": "landfall"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "whenever a land you control enters"
+        }
+      ],
+      "GW Counters — Doctors": [
+        {
+          "property": "oracle_text",
+          "regex": "\\+1/\\+1 counter"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "charge counter"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "counter on"
+        }
+      ],
+      "WB Borg — Artifact Creatures": [
+        {
+          "property": "type_line",
+          "regex": "Artifact Creature"
+        },
+        {
+          "property": "type_line",
+          "regex": "Borg"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "assimilate"
+        }
+      ],
+      "UR Noncreatures — Scientists": [
+        {
+          "property": "oracle_text",
+          "regex": "noncreature spell"
+        },
+        {
+          "property": "type_line",
+          "regex": "Scientist"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "instant or sorcery"
+        }
+      ],
+      "BG Graveyard — Archaeology": [
+        {
+          "property": "oracle_text",
+          "regex": "leaves your graveyard"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "surveil"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "from your graveyard"
+        }
+      ],
+      "RW Power 8 — Command": [
+        {
+          "property": "oracle_text",
+          "regex": "total power 8 or greater"
+        },
+        {
+          "property": "type_line",
+          "regex": "Officer"
+        }
+      ],
+      "GU Strange New Worlds — Lands": [
+        {
+          "property": "oracle_text",
+          "regex": "strange new worlds"
+        },
+        {
+          "property": "oracle_text",
+          "regex": "differently named lands"
+        },
+        {
+          "property": "type_line",
+          "regex": "Planet"
+        }
+      ],
+      "Beam Me Up": [
+        {
+          "property": "oracle_text",
+          "regex": "beam me up"
+        }
+      ],
+      "Face a Dilemma": [
+        {
+          "property": "oracle_text",
+          "regex": "face a dilemma"
+        }
+      ],
+      "Federation": [
+        {
+          "property": "oracle_text",
+          "regex": "federation"
+        }
+      ],
+      "Station": [
+        {
+          "property": "oracle_text",
+          "regex": "station"
+        }
+      ],
+      "Assimilate": [
+        {
+          "property": "oracle_text",
+          "regex": "assimilate"
+        }
+      ],
+      "Strange New Worlds": [
+        {
+          "property": "oracle_text",
+          "regex": "strange new worlds"
+        }
+      ],
+      "Landfall": [
+        {
+          "property": "oracle_text",
+          "regex": "landfall"
+        }
+      ],
+      "Surveil": [
+        {
+          "property": "oracle_text",
+          "regex": "surveil"
+        }
+      ]
+    },
+    "archetype_colors": {
+      "WU Spacecraft — Artificers": [
+        "W",
+        "U"
+      ],
+      "UB Dilemmas — Control": [
+        "U",
+        "B"
+      ],
+      "BR Klingons — Sacrifice": [
+        "B",
+        "R"
+      ],
+      "RG Landfall — Away Team": [
+        "R",
+        "G"
+      ],
+      "GW Counters — Doctors": [
+        "G",
+        "W"
+      ],
+      "WB Borg — Artifact Creatures": [
+        "W",
+        "B"
+      ],
+      "UR Noncreatures — Scientists": [
+        "U",
+        "R"
+      ],
+      "BG Graveyard — Archaeology": [
+        "B",
+        "G"
+      ],
+      "RW Power 8 — Command": [
+        "R",
+        "W"
+      ],
+      "GU Strange New Worlds — Lands": [
+        "G",
+        "U"
+      ]
     }
   },
   "update_log": [
@@ -763,6 +1421,11 @@
       "date": "2026-09-26",
       "set": "Reality Fracture",
       "message": "Added Reality Fracture (fra) draft keywords: 10 archetypes and 7 mechanics"
+    },
+    {
+      "date": "2026-10-31",
+      "set": "Star Trek",
+      "message": "Added Star Trek (trk) draft keywords: 10 archetypes and 8 mechanics"
     }
   ]
 }
