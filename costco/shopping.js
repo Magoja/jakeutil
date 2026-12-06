@@ -8,23 +8,15 @@
 // Check-off state is kept in localStorage on the shopper's device,
 // keyed by the list payload, so a reload mid-shop keeps progress.
 //
-// Two payload formats are supported:
-//   v1 (ordered array): {"v":1,"items":[{"n":"Milk","q":2,"z":"Dairy & Eggs"}, ...]}
-//   legacy (category map): {"Dairy":{"Milk":2}, ...} — rendered in the old
-//   config.json category order so links shared by the builder still work.
+// Payload format:
+//   {"v":1,"items":[{"n":"Milk","q":2,"z":"Dairy & Eggs"}, ...]}
 const shopping = {
-  config: null,
-  legacyData: null,
   flatItems: [], // {id, zone, name, count, status} — status: pending | completed
   rawParam: '',
   storageKey: '',
 
-  async init() {
+  init() {
     this.parseUrl();
-    if (this.legacyData) {
-      this.config = await CostcoShared.loadConfig('unshift');
-      this.buildLegacyList();
-    }
     this.restoreState();
     this.renderList();
     this.attachPullToClear();
@@ -42,16 +34,13 @@ const shopping = {
     const listData = params.get('list') || '';
     this.rawParam = listData;
     this.storageKey = 'costco_checked_' + this.hash(listData);
-    if (!listData) {
-      this.flatItems = [];
-      return;
-    }
+    this.flatItems = [];
+    if (!listData) return;
     let data = null;
     try {
       data = JSON.parse(decodeURIComponent(atob(listData)));
     } catch (e) {
       console.error('Invalid list data', e);
-      this.flatItems = [];
       return;
     }
     if (data && Array.isArray(data.items)) {
@@ -63,28 +52,8 @@ const shopping = {
         count: it.q && it.q > 1 ? it.q : 1,
         status: 'pending',
       }));
-      return;
     }
-    // Legacy category map — resolved against config.json in init().
-    this.legacyData = data;
-    this.flatItems = [];
-  },
-
-  buildLegacyList() {
-    this.flatItems = [];
-    (this.config.categories || []).forEach((cat) => {
-      if (this.legacyData[cat.name]) {
-        Object.entries(this.legacyData[cat.name]).forEach(([itemName, count]) => {
-          this.flatItems.push({
-            id: cat.name + '|' + itemName,
-            zone: cat.name,
-            name: itemName,
-            count: count,
-            status: 'pending',
-          });
-        });
-      }
-    });
+    // Any other payload renders as an empty list.
   },
 
   restoreState() {
@@ -223,23 +192,6 @@ const shopping = {
     this.flatItems = this.flatItems.filter((item) => item.status === 'pending');
     this.saveState();
     this.renderList();
-  },
-
-  cloneAndEdit() {
-    // Reconstruct list into the format the builder expects
-    // ({Zone: {Item: count}}). Zone plays the builder's category role.
-    const selections = {};
-    this.flatItems.forEach((item) => {
-      if (!selections[item.zone]) selections[item.zone] = {};
-      selections[item.zone][item.name] = item.count;
-    });
-
-    // Save to local storage so builder opens it
-    localStorage.setItem('costco_builder_state', JSON.stringify(selections));
-
-    // Redirect to builder
-    const url = window.location.origin + window.location.pathname.replace('shopping.html', 'index.html');
-    window.location.href = url;
   },
 };
 
