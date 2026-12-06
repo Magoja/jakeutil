@@ -193,6 +193,24 @@ const shopping = {
     this.saveState();
     this.renderList();
   },
+
+  openResetModal() {
+    if (this.flatItems.length === 0) return;
+    document.getElementById('reset-modal').classList.add('active');
+  },
+
+  closeResetModal() {
+    document.getElementById('reset-modal').classList.remove('active');
+  },
+
+  resetChecks() {
+    this.flatItems.forEach((item) => {
+      item.status = 'pending';
+    });
+    this.saveState();
+    this.closeResetModal();
+    this.renderList();
+  },
 };
 
 window.onload = () => shopping.init();
