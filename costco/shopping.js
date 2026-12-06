@@ -19,6 +19,7 @@ const shopping = {
     this.parseUrl();
     this.restoreState();
     this.renderList();
+    this.attachEscapeToClose();
     this.attachPullToClear();
   },
 
@@ -145,6 +146,12 @@ const shopping = {
     document.getElementById('total-count').textContent = totalCount;
   },
 
+  attachEscapeToClose() {
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') this.closeResetModal();
+    });
+  },
+
   attachPullToClear() {
     let startY = 0;
     let isPulling = false;
@@ -196,7 +203,12 @@ const shopping = {
 
   openResetModal() {
     if (this.flatItems.length === 0) return;
-    document.getElementById('reset-modal').classList.add('active');
+    const modal = document.getElementById('reset-modal');
+    if (modal.classList.contains('active')) {
+      this.closeResetModal();
+      return;
+    }
+    modal.classList.add('active');
   },
 
   closeResetModal() {
