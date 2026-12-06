@@ -2,7 +2,7 @@ Costco Shopping List — instructions for an LLM
 ================================================
 Version: v1 (2026-12-06)
 Spec: https://jakeutil.com/costco/llm.txt
-Human page: https://jakeutil.com/costco/instructions.html
+Human page: https://jakeutil.com/costco/
 
 WHAT THIS IS
 ------------
@@ -112,7 +112,7 @@ If any item landed in "Find these", say which ones.
 NOTES
 -----
 - A normal list encodes to roughly 1-2 KB of URL. That is fine.
-- Old builder-made links use a different payload (a category map).
-  The page still renders those; you do not need to care.
+- The old builder is gone (Dec 2026): only v1 links render. A
+  category-map payload from the old builder shows an empty list.
 - v2 (planned): lists stored server-side and opened with a short id
   (?id=...). Until then, the URL-encoded link above is the format.
