@@ -39,13 +39,15 @@ PARSING THE LIST
 - If an item is ambiguous between two zones, pick the better fit and
   say so in your one-line summary.
 
-WALK ZONES (canonical Costco layout, entrance to checkout)
----------------------------------------------------------
+WALK ZONES (entrance to checkout)
+---------------------------------
 Most Costco warehouses follow the same racetrack plan: entrance wow
 zone, back wall fresh perimeter, center aisles for dry goods, pharmacy
-near the front. Use this order. If the user names a warehouse with a
-known different layout, use theirs instead. Zone names must match
-exactly, including capitalization and the "&".
+near the front. The order below is corrected against the user's own
+warehouse (2026-12-06): Laundry sits right next to Dairy & Eggs, and
+fresh-bakery Cookies belong in Bakery, right after Produce. If the user
+names a warehouse with a known different layout, use theirs instead.
+Zone names must match exactly, including capitalization and the "&".
 
  1. Entrance & Seasonal
  2. Produce
@@ -53,16 +55,24 @@ exactly, including capitalization and the "&".
  4. Deli & Rotisserie
  5. Meat & Seafood
  6. Dairy & Eggs
- 7. Frozen
- 8. Pantry & Dry Goods
- 9. Snacks & Beverages
-10. Household & Paper
-11. Health & Pharmacy
-12. Alcohol
-13. Find these  (items you cannot place — ALWAYS LAST, never first)
+ 7. Laundry
+ 8. Frozen
+ 9. Pantry & Dry Goods
+10. Snacks & Beverages
+11. Household & Paper
+12. Health & Pharmacy
+13. Alcohol
+14. Find these  (items you cannot place — ALWAYS LAST, never first)
 
 Order the list by zone number. Within one zone, keep the order the
 user listed the items in.
+
+Placement notes:
+- Laundry = laundry products only (detergent, scent beads, softener).
+  Other household goods (paper towels, cleaning, TP) stay in
+  Household & Paper.
+- Cookies = fresh bakery cookies go in Bakery. Packaged, shelf-stable
+  cookies stay in Snacks & Beverages.
 
 LINK FORMAT (v1)
 ----------------
@@ -86,7 +96,7 @@ EXAMPLE
 User: "milk 2, sushi rice, ribeye steak"
 
 Ribeye -> Meat & Seafood (5); Milk x2 -> Dairy & Eggs (6);
-Sushi Rice -> Pantry & Dry Goods (8). Ordered by zone:
+Sushi Rice -> Pantry & Dry Goods (9). Ordered by zone:
 
 {"v":1,"items":[{"n":"Ribeye","q":1,"z":"Meat & Seafood"},{"n":"Milk","q":2,"z":"Dairy & Eggs"},{"n":"Sushi Rice","q":1,"z":"Pantry & Dry Goods"}]}
 
