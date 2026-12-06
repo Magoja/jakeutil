@@ -1,0 +1,108 @@
+Costco Shopping List — instructions for an LLM
+================================================
+Version: v1 (2026-12-06)
+Spec: https://jakeutil.com/costco/llm.txt
+Human page: https://jakeutil.com/costco/instructions.html
+
+WHAT THIS IS
+------------
+jakeutil.com/costco is a dumb checklist. It does NOT build lists and it
+does NOT decide order. YOU (the LLM) build the list and decide the order;
+the page only renders what the link carries, in the link's exact order,
+grouped under zone headers, with checkboxes the shopper taps in the store.
+Checked-off state is saved on the shopper's phone (localStorage), so a
+reload keeps progress. You do not need to do anything about checkboxes.
+
+THE FLOW
+--------
+1. The user gives you a free-text shopping list, e.g.:
+   "create a shopping list through jakeutil/costco with milk 2,
+    sushi rice, ribeye steak"
+2. You parse the items, assign each one to a walk zone (below), and
+   order them by zone number.
+3. You build the link (format below) and return it to the user, with a
+   one-line summary of the order.
+4. The shopper opens the link on their phone and checks items off.
+
+PARSING THE LIST
+----------------
+- Quantities: "milk 2", "2 milk", "milk x2" all mean Milk, quantity 2.
+  No number means quantity 1.
+- Keep the user's wording for the item name, including brands and
+  specifics: "Kirkland paper towels", "sushi rice", "ribeye steak".
+  Do not normalize names into generic categories.
+- Dedupe: the same item twice means add the quantities ("milk" + "milk 2"
+  = Milk x3). Near-duplicates ("milk" vs "whole milk") become ONE entry
+  using the more specific name.
+- Pass through non-English names unchanged (e.g. Korean item names).
+- Do not invent items. Do not add staples the user did not ask for.
+- If an item is ambiguous between two zones, pick the better fit and
+  say so in your one-line summary.
+
+WALK ZONES (canonical Costco layout, entrance to checkout)
+---------------------------------------------------------
+Most Costco warehouses follow the same racetrack plan: entrance wow
+zone, back wall fresh perimeter, center aisles for dry goods, pharmacy
+near the front. Use this order. If the user names a warehouse with a
+known different layout, use theirs instead. Zone names must match
+exactly, including capitalization and the "&".
+
+ 1. Entrance & Seasonal
+ 2. Produce
+ 3. Bakery
+ 4. Deli & Rotisserie
+ 5. Meat & Seafood
+ 6. Dairy & Eggs
+ 7. Frozen
+ 8. Pantry & Dry Goods
+ 9. Snacks & Beverages
+10. Household & Paper
+11. Health & Pharmacy
+12. Alcohol
+13. Find these  (items you cannot place — ALWAYS LAST, never first)
+
+Order the list by zone number. Within one zone, keep the order the
+user listed the items in.
+
+LINK FORMAT (v1)
+----------------
+Base URL: https://jakeutil.com/costco/shopping.html?list=<payload>
+
+<payload> = btoa(encodeURIComponent(JSON.stringify(payloadJson)))
+
+payloadJson:
+  {"v":1,"items":[{"n":"<item name>","q":<quantity>,"z":"<zone name>"}, ...]}
+
+- "v" is 1. "items" is the ordered array — the page renders it in
+  exactly this order, so the array order IS the walk order.
+- "n": item display name (string). "q": quantity (number, 1 if omitted).
+  "z": zone name, exactly as listed above.
+- Encoding must be btoa(encodeURIComponent(JSON)) — encodeURIComponent
+  first so non-ASCII names survive, then base64. Do NOT use base64url
+  and do NOT skip the URI-encoding step.
+
+EXAMPLE
+-------
+User: "milk 2, sushi rice, ribeye steak"
+
+Ribeye -> Meat & Seafood (5); Milk x2 -> Dairy & Eggs (6);
+Sushi Rice -> Pantry & Dry Goods (8). Ordered by zone:
+
+{"v":1,"items":[{"n":"Ribeye","q":1,"z":"Meat & Seafood"},{"n":"Milk","q":2,"z":"Dairy & Eggs"},{"n":"Sushi Rice","q":1,"z":"Pantry & Dry Goods"}]}
+
+Link:
+https://jakeutil.com/costco/shopping.html?list=JTdCJTIydiUyMiUzQTElMkMlMjJpdGVtcyUyMiUzQSU1QiU3QiUyMm4lMjIlM0ElMjJSaWJleWUlMjIlMkMlMjJxJTIyJTNBMSUyQyUyMnolMjIlM0ElMjJNZWF0JTIwJTI2JTIwU2VhZm9vZCUyMiU3RCUyQyU3QiUyMm4lMjIlM0ElMjJNaWxrJTIyJTJDJTIycSUyMiUzQTIlMkMlMjJ6JTIyJTNBJTIyRGFpcnklMjAlMjYlMjBFZ2dzJTIyJTdEJTJDJTdCJTIybiUyMiUzQSUyMlN1c2hpJTIwUmljZSUyMiUyQyUyMnElMjIlM0ExJTJDJTIyeiUyMiUzQSUyMlBhbnRyeSUyMCUyNiUyMERyeSUyMEdvb2RzJTIyJTdEJTVEJTdE
+
+YOUR REPLY
+----------
+Return the link, plus one short line naming the walk order, e.g.:
+"Meat & Seafood -> Dairy & Eggs -> Pantry & Dry Goods."
+If any item landed in "Find these", say which ones.
+
+NOTES
+-----
+- A normal list encodes to roughly 1-2 KB of URL. That is fine.
+- Old builder-made links use a different payload (a category map).
+  The page still renders those; you do not need to care.
+- v2 (planned): lists stored server-side and opened with a short id
+  (?id=...). Until then, the URL-encoded link above is the format.
