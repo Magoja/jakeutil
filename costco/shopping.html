@@ -28,8 +28,20 @@
   </div>
 
   <div class="bottom-bar">
-    <div class="total-summary" style="margin: 0 auto; color: var(--text);">
+    <div class="total-summary" style="margin: 0 auto; color: var(--text);" onclick="shopping.openResetModal()">
       <span id="completed-count">0</span> / <span id="total-count">0</span> Items Completed
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-overlay" id="reset-modal" onclick="if(event.target===this) shopping.closeResetModal()">
+    <div class="modal-content">
+      <h3>Reset this list?</h3>
+      <p>This unchecks everything. The list itself stays the same.</p>
+      <div class="modal-actions">
+        <button class="btn-secondary" onclick="shopping.closeResetModal()">Cancel</button>
+        <button class="btn-primary" onclick="shopping.resetChecks()">Reset</button>
+      </div>
     </div>
   </div>
 
