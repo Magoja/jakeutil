@@ -4,94 +4,136 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Costco Shopping Builder</title>
+  <title>Costco Shopping Lists</title>
   <link rel="icon" type="image/png" href="../favicon.png">
   <link rel="stylesheet" href="style.css">
+  <style>
+    .doc {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 20px 100px;
+      background: var(--card-bg);
+    }
+    .doc h2 { margin: 28px 0 8px; font-size: 1.15em; }
+    .doc p, .doc li { font-size: 1em; line-height: 1.55; color: var(--text); }
+    .doc ol, .doc ul { padding-left: 22px; }
+    .doc pre {
+      background: #f7fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.95em;
+    }
+    .doc .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 20px;
+      font-weight: bold;
+      font-size: 1em;
+      cursor: pointer;
+      text-decoration: none;
+      margin: 6px 0;
+    }
+    .doc .btn.secondary { background: #e2e8f0; color: var(--text); }
+  </style>
 </head>
 
 <body>
 
   <header>
-    <button class="back-btn" id="back-btn"
-      onclick="event.stopPropagation(); event.preventDefault(); app.showCategories()">❮</button>
-    <span id="header-title" style="cursor: pointer;"
-      onclick="if(document.getElementById('back-btn').style.display !== 'none') { event.stopPropagation(); event.preventDefault(); app.showCategories(); }">Categories</span>
-    <div class="menu-container">
-      <button class="menu-btn" onclick="app.toggleMenu()">☰</button>
-      <div class="menu-dropdown" id="menu-dropdown">
-        <div onclick="app.openClearModal()">Clear List</div>
-        <div onclick="location.href='instructions.html'">AI Shopping Lists</div>
-      </div>
-    </div>
+    <span>Costco Shopping Lists</span>
   </header>
 
-  <!-- Categories View -->
   <div class="view-wrapper">
-    <div id="category-view" class="view">
-      <ul class="list" id="category-list">
-        <!-- Categories rendered here -->
-      </ul>
+    <div class="view active">
+      <div class="doc">
+        <h2>Shopping lists, made by your AI</h2>
+        <p>
+          This page is a dumb checklist. It doesn't build lists and it doesn't
+          decide the order. You tell your AI assistant what you need, it orders
+          the list by the store's walk and hands you a link, and you open the
+          link in the store and check things off. Your checkmarks are saved on
+          your phone, so a reload doesn't lose them.
+        </p>
 
-      <!-- Special Category -->
-      <div class="list-item" onclick="app.showItems('Special')" id="category-special">
-        <div class="cat-color" style="background:#666;"></div>
-        <div class="cat-name">Special</div>
-        <div class="item-count" id="count-Special">0</div>
-      </div>
-    </div>
+        <h2>How it works</h2>
+        <ol>
+          <li>Send your list to your AI assistant — a message, an email, however you like.</li>
+          <li>It orders the items by walk zone and returns a link.</li>
+          <li>Open the link in the store. Check items off as you grab them.</li>
+        </ol>
 
-    <!-- Items View -->
-    <div id="item-view" class="view">
-      <ul class="list" id="item-list">
-        <!-- Items rendered here -->
-      </ul>
-      <div class="add-custom" id="add-custom-container">
-        <input type="text" id="custom-item-name" placeholder="Add custom item...">
-        <button onclick="app.addCustomItem()">Add</button>
+        <h2>Example prompt</h2>
+        <p>Copy this to your assistant and fill in your items:</p>
+        <pre id="example-prompt">Create a shopping list through jakeutil/costco following its instruction, with milk 2, sushi rice, ribeye steak</pre>
+        <button class="btn" onclick="copyPrompt()">Copy prompt</button>
+        <span id="copy-note" style="color: var(--text-light); font-size: 0.9em; margin-left: 8px;"></span>
+
+        <h2>Try it</h2>
+        <p>This is the link that prompt produces — open it to see the checklist:</p>
+        <a class="btn" href="shopping.html?list=JTdCJTIydiUyMiUzQTElMkMlMjJpdGVtcyUyMiUzQSU1QiU3QiUyMm4lMjIlM0ElMjJSaWJleWUlMjIlMkMlMjJxJTIyJTNBMSUyQyUyMnolMjIlM0ElMjJNZWF0JTIwJTI2JTIwU2VhZm9vZCUyMiU3RCUyQyU3QiUyMm4lMjIlM0ElMjJNaWxrJTIyJTJDJTIycSUyMiUzQTIlMkMlMjJ6JTIyJTNBJTIyRGFpcnklMjAlMjYlMjBFZ2dzJTIyJTdEJTJDJTdCJTIybiUyMiUzQSUyMlN1c2hpJTIwUmljZSUyMiUyQyUyMnElMjIlM0ExJTJDJTIyeiUyMiUzQSUyMlBhbnRyeSUyMCUyNiUyMERyeSUyMEdvb2RzJTIyJTdEJTVEJTdE">Open the example list</a>
+
+        <h2>Walk order</h2>
+        <p>
+          Most Costco warehouses share the same racetrack layout, so lists are
+          ordered by these zones, entrance to checkout. Items the assistant
+          can't place go in "Find these" at the very end.
+        </p>
+        <ol>
+          <li>Entrance &amp; Seasonal</li>
+          <li>Produce</li>
+          <li>Bakery</li>
+          <li>Deli &amp; Rotisserie</li>
+          <li>Meat &amp; Seafood</li>
+          <li>Dairy &amp; Eggs</li>
+          <li>Laundry</li>
+          <li>Frozen</li>
+          <li>Pantry &amp; Dry Goods</li>
+          <li>Snacks &amp; Beverages</li>
+          <li>Household &amp; Paper</li>
+          <li>Health &amp; Pharmacy</li>
+          <li>Alcohol</li>
+          <li>Find these</li>
+        </ol>
+        <p>
+          Corrected against our warehouse: laundry sits right next to Dairy
+          &amp; Eggs, and fresh-bakery cookies belong in Bakery, right after
+          Produce.
+        </p>
+
+        <h2>For AI assistants</h2>
+        <p>
+          The full spec — parsing rules, zone names, and the exact link format —
+          lives in plain text for any LLM to read:
+        </p>
+        <a class="btn secondary" href="llm.txt">Read llm.txt</a>
+
+        <h2>Notes</h2>
+        <ul>
+          <li>The old list builder is gone — lists are made by your AI assistant from a free-text list.</li>
+          <li>Short id-based links (instead of the list in the URL) are planned for v2.</li>
+        </ul>
       </div>
     </div>
   </div>
 
-  <div class="bottom-bar">
-    <div class="total-summary" onclick="app.showSelectedSummary()">
-      <span id="total-count">0</span> items selected
-    </div>
-    <button class="share-btn" onclick="app.openShareModal()">Share List</button>
-  </div>
-
-  <!-- Share Modal -->
-  <div class="modal-overlay" id="share-modal">
-    <div class="modal-content">
-      <h3>Share Shopping List</h3>
-      <div id="share-review-list"
-        style="max-height: 250px; overflow-y: auto; text-align: left; margin: 16px 0; border: 1px solid var(--border); border-radius: 6px; padding: 8px;">
-        <!-- Items go here -->
-      </div>
-      <p style="margin: 0 0 16px 0; font-size: 0.9em; color: var(--text-light);">Send this link to whoever is shopping!
-      </p>
-      <input type="text" id="share-link-input" readonly onclick="this.select()">
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="app.closeShareModal()">Close</button>
-        <button class="btn-primary" onclick="app.copyShareLink()">Copy Link</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Clear Confirmation Modal -->
-  <div class="modal-overlay" id="clear-modal">
-    <div class="modal-content">
-      <h3>Clear Entire List?</h3>
-      <p>This will remove all item selections and cannot be undone.</p>
-      <div class="modal-actions">
-        <button class="btn-secondary" onclick="app.closeClearModal()">Cancel</button>
-        <button class="btn-primary" style="background: var(--danger);" onclick="app.clearList()">Clear
-          Everything</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="shared.js"></script>
-  <script src="app.js"></script>
+  <script>
+    function copyPrompt() {
+      const text = document.getElementById('example-prompt').textContent;
+      const note = document.getElementById('copy-note');
+      const done = () => { note.textContent = 'Copied!'; setTimeout(() => { note.textContent = ''; }, 2000); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, () => { note.textContent = 'Copy failed — select the text manually.'; });
+      } else {
+        note.textContent = 'Select the text above to copy it.';
+      }
+    }
+  </script>
 </body>
 
 </html>
