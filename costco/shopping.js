@@ -1,49 +1,120 @@
+// Costco Shopping List — dumb checklist renderer (v1)
+// --------------------------------------------------------
+// This page renders an ordered list carried in the ?list= URL parameter.
+// It never decides the order itself: whoever created the link (an LLM
+// following costco/llm.txt) already ordered the items by walk zone.
+// This page renders them in payload order, grouped under zone headers.
+//
+// Check-off state is kept in localStorage on the shopper's device,
+// keyed by the list payload, so a reload mid-shop keeps progress.
+//
+// Two payload formats are supported:
+//   v1 (ordered array): {"v":1,"items":[{"n":"Milk","q":2,"z":"Dairy & Eggs"}, ...]}
+//   legacy (category map): {"Dairy":{"Milk":2}, ...} — rendered in the old
+//   config.json category order so links shared by the builder still work.
 const shopping = {
   config: null,
-  list: {}, // The reconstructed list from URL
-  flatItems: [], // Ordered flat list of items
+  legacyData: null,
+  flatItems: [], // {id, zone, name, count, status} — status: pending | completed
+  rawParam: '',
+  storageKey: '',
 
   async init() {
-    this.config = await CostcoShared.loadConfig('unshift');
     this.parseUrl();
-    this.buildFlatList();
+    if (this.legacyData) {
+      this.config = await CostcoShared.loadConfig('unshift');
+      this.buildLegacyList();
+    }
+    this.restoreState();
     this.renderList();
     this.attachPullToClear();
   },
 
-  parseUrl() {
-    const params = new URLSearchParams(window.location.search);
-    const listData = params.get('list');
-    if (listData) {
-      try {
-        this.list = JSON.parse(decodeURIComponent(atob(listData)));
-      } catch (e) {
-        console.error("Invalid list data", e);
-        this.list = {};
-      }
-    }
+  // Short hash of a string, for the localStorage key.
+  hash(s) {
+    let h = 5381;
+    for (let i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) >>> 0;
+    return h.toString(36);
   },
 
-  buildFlatList() {
+  parseUrl() {
+    const params = new URLSearchParams(window.location.search);
+    const listData = params.get('list') || '';
+    this.rawParam = listData;
+    this.storageKey = 'costco_checked_' + this.hash(listData);
+    if (!listData) {
+      this.flatItems = [];
+      return;
+    }
+    let data = null;
+    try {
+      data = JSON.parse(decodeURIComponent(atob(listData)));
+    } catch (e) {
+      console.error('Invalid list data', e);
+      this.flatItems = [];
+      return;
+    }
+    if (data && Array.isArray(data.items)) {
+      // v1: ordered array — render in this exact order, no re-sorting.
+      this.flatItems = data.items.map((it) => ({
+        id: (it.z || 'Find these') + '|' + it.n,
+        zone: it.z || 'Find these',
+        name: it.n,
+        count: it.q && it.q > 1 ? it.q : 1,
+        status: 'pending',
+      }));
+      return;
+    }
+    // Legacy category map — resolved against config.json in init().
+    this.legacyData = data;
     this.flatItems = [];
+  },
 
-    // Sort categories by their natural appearance in the config file
-    const sortedCats = [...this.config.categories];
-
-    sortedCats.forEach(cat => {
-      if (this.list[cat.name]) {
-        Object.entries(this.list[cat.name]).forEach(([itemName, count]) => {
+  buildLegacyList() {
+    this.flatItems = [];
+    (this.config.categories || []).forEach((cat) => {
+      if (this.legacyData[cat.name]) {
+        Object.entries(this.legacyData[cat.name]).forEach(([itemName, count]) => {
           this.flatItems.push({
-            id: cat.name + '_' + itemName,
-            category: cat.name,
-            color: cat.color,
+            id: cat.name + '|' + itemName,
+            zone: cat.name,
             name: itemName,
             count: count,
-            status: 'pending' // pending, completed, missing
+            status: 'pending',
           });
         });
       }
     });
+  },
+
+  restoreState() {
+    let checked = [];
+    try {
+      checked = JSON.parse(localStorage.getItem(this.storageKey) || '[]');
+    } catch (e) {
+      checked = [];
+    }
+    const checkedSet = new Set(checked);
+    this.flatItems.forEach((item) => {
+      if (checkedSet.has(item.id)) item.status = 'completed';
+    });
+  },
+
+  saveState() {
+    try {
+      const checked = this.flatItems
+        .filter((item) => item.status === 'completed')
+        .map((item) => item.id);
+      localStorage.setItem(this.storageKey, JSON.stringify(checked));
+    } catch (e) {
+      console.error('Could not save check-off state', e);
+    }
+  },
+
+  toggleItem(item, checked) {
+    item.status = checked ? 'completed' : 'pending';
+    this.saveState();
+    this.renderList();
   },
 
   renderList() {
@@ -51,177 +122,58 @@ const shopping = {
     listEl.innerHTML = '';
 
     let completedCount = 0;
-    let totalCount = this.flatItems.length;
+    const totalCount = this.flatItems.length;
 
-    this.flatItems.forEach((item, index) => {
-      if (item.status === 'completed' || item.status === 'missing') {
-        completedCount++;
+    if (totalCount === 0) {
+      const li = document.createElement('li');
+      li.className = 'list-item';
+      li.style.justifyContent = 'center';
+      li.style.color = 'var(--text-light)';
+      li.textContent = 'No items in this list.';
+      listEl.appendChild(li);
+    }
+
+    let lastZone = null;
+    this.flatItems.forEach((item) => {
+      if (item.status === 'completed') completedCount++;
+
+      if (item.zone !== lastZone) {
+        const header = document.createElement('li');
+        header.className = 'zone-header';
+        header.textContent = item.zone;
+        listEl.appendChild(header);
+        lastZone = item.zone;
       }
 
       const li = document.createElement('li');
-      li.className = 'swipe-container';
+      const label = document.createElement('label');
+      label.className = 'check-row' + (item.status === 'completed' ? ' done' : '');
 
-      // Add status class
-      let statusClass = '';
-      if (item.status === 'completed') statusClass = 'strikethrough';
-      if (item.status === 'missing') statusClass = 'missing';
+      const box = document.createElement('input');
+      box.type = 'checkbox';
+      box.checked = item.status === 'completed';
+      box.addEventListener('change', () => this.toggleItem(item, box.checked));
 
-      // Backgrounds for swipe
-      // Right to complete (green left bg)
-      // Left for options (missing/cancel) (red right bg)
-      let rightBgText = item.status === 'pending' ? 'Missing' : 'Undo';
-      let leftBgText = item.status === 'pending' ? 'Complete' : 'Undo';
-      let leftColor = item.status === 'pending' ? 'var(--success)' : 'var(--text-light)';
-      let rightColor = item.status === 'pending' ? 'var(--danger)' : 'var(--text-light)';
+      const nameEl = document.createElement('span');
+      nameEl.className = 'item-name';
+      nameEl.textContent = item.name;
 
-      // Styling based on status
-      let contentColor = item.color;
-      let textColor = 'white';
-      if (item.status === 'completed') {
-        contentColor = '#e0e0e0';
-        textColor = '#333';
+      label.appendChild(box);
+      label.appendChild(nameEl);
+
+      if (item.count > 1) {
+        const countEl = document.createElement('span');
+        countEl.className = 'item-count';
+        countEl.textContent = '×' + item.count;
+        label.appendChild(countEl);
       }
 
-      li.innerHTML = `
-        <div class="swipe-background">
-          <div class="swipe-bg-left" style="background:${leftColor}"><span>${leftBgText}</span></div>
-          <div class="swipe-bg-right" style="background:${rightColor}"><span>${rightBgText}</span></div>
-        </div>
-        <div class="swipe-content ${statusClass}" data-index="${index}" style="background:${contentColor}; color:${textColor}; border-bottom: 1px solid rgba(255,255,255,0.2);">
-          <span>${item.name}</span>
-          <span class="item-count" style="background: rgba(0,0,0,0.3); color: white; ${item.count <= 1 ? 'display: none;' : ''}">${item.count}</span>
-        </div>
-      `;
+      li.appendChild(label);
       listEl.appendChild(li);
-
-      this.attachSwipe(li, index);
     });
 
     document.getElementById('completed-count').textContent = completedCount;
     document.getElementById('total-count').textContent = totalCount;
-  },
-
-  attachSwipe(container, index) {
-    const content = container.querySelector('.swipe-content');
-
-    let startX = 0;
-    let currentX = 0;
-    let isSwiping = false;
-    let isTouch = false;
-
-    // Touch support
-    content.addEventListener('touchstart', (e) => {
-      isTouch = true;
-      startX = e.touches[0].clientX;
-      isSwiping = true;
-      content.classList.add('swiping');
-    }, { passive: true });
-
-    content.addEventListener('touchmove', (e) => {
-      if (!isSwiping) return;
-      currentX = e.touches[0].clientX - startX;
-      if (currentX > 150) currentX = 150;
-      if (currentX < -150) currentX = -150;
-      content.style.transform = `translateX(${currentX}px)`;
-    });
-
-    content.addEventListener('touchend', (e) => {
-      if (!isSwiping) return;
-
-      isSwiping = false;
-      content.classList.remove('swiping');
-
-      // handle click
-      if (Math.abs(currentX) < 10) {
-        currentX = 0;
-        content.style.transition = 'transform 0.2s ease-out';
-        content.style.transform = `translateX(150px)`;
-
-        setTimeout(() => {
-          if (this.flatItems[index].status === 'pending') {
-            this.flatItems[index].status = 'completed';
-          } else {
-            this.flatItems[index].status = 'pending';
-          }
-          this.renderList();
-          content.style.transform = `translateX(0px)`;
-          setTimeout(() => isTouch = false, 300);
-        }, 200);
-        return;
-      }
-
-      content.style.transform = `translateX(0px)`;
-      this.handleSwipe(index, currentX);
-      currentX = 0;
-      setTimeout(() => isTouch = false, 300);
-    });
-
-    // Mouse support
-    content.addEventListener('mousedown', (e) => {
-      if (isTouch) return;
-      startX = e.clientX;
-      isSwiping = true;
-      content.classList.add('swiping');
-    });
-
-    window.addEventListener('mousemove', (e) => {
-      if (!isSwiping) return;
-      currentX = e.clientX - startX;
-      if (currentX > 150) currentX = 150;
-      if (currentX < -150) currentX = -150;
-      content.style.transform = `translateX(${currentX}px)`;
-    });
-
-    window.addEventListener('mouseup', (e) => {
-      if (!isSwiping) return;
-
-      isSwiping = false;
-      content.classList.remove('swiping');
-
-      // handle click
-      if (Math.abs(currentX) < 10) {
-        currentX = 0;
-        content.style.transition = 'transform 0.2s ease-out';
-        content.style.transform = `translateX(150px)`;
-
-        setTimeout(() => {
-          if (this.flatItems[index].status === 'pending') {
-            this.flatItems[index].status = 'completed';
-          } else {
-            this.flatItems[index].status = 'pending';
-          }
-          this.renderList();
-          content.style.transform = `translateX(0px)`;
-        }, 200);
-        return;
-      }
-
-      content.style.transform = `translateX(0px)`;
-      this.handleSwipe(index, currentX);
-      currentX = 0;
-    });
-  },
-
-  handleSwipe(index, distance) {
-    const item = this.flatItems[index];
-
-    if (distance > 80) {
-      // Swiped right target
-      if (item.status === 'pending') {
-        item.status = 'completed';
-      } else {
-        item.status = 'pending'; // undo
-      }
-      this.renderList();
-    } else if (distance < -80) {
-      // Swiped left target
-      if (item.status === 'pending') {
-        item.status = 'missing';
-      } else {
-        item.status = 'pending'; // undo
-      }
-      this.renderList();
-    }
   },
 
   attachPullToClear() {
@@ -268,16 +220,18 @@ const shopping = {
   },
 
   clearCompleted() {
-    this.flatItems = this.flatItems.filter(item => item.status === 'pending');
+    this.flatItems = this.flatItems.filter((item) => item.status === 'pending');
+    this.saveState();
     this.renderList();
   },
 
   cloneAndEdit() {
-    // Reconstruct list into the format builder expects
+    // Reconstruct list into the format the builder expects
+    // ({Zone: {Item: count}}). Zone plays the builder's category role.
     const selections = {};
-    this.flatItems.forEach(item => {
-      if (!selections[item.category]) selections[item.category] = {};
-      selections[item.category][item.name] = item.count;
+    this.flatItems.forEach((item) => {
+      if (!selections[item.zone]) selections[item.zone] = {};
+      selections[item.zone][item.name] = item.count;
     });
 
     // Save to local storage so builder opens it
@@ -286,7 +240,7 @@ const shopping = {
     // Redirect to builder
     const url = window.location.origin + window.location.pathname.replace('shopping.html', 'index.html');
     window.location.href = url;
-  }
+  },
 };
 
 window.onload = () => shopping.init();
