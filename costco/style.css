@@ -381,3 +381,47 @@ header .back-btn {
   text-decoration: line-through;
   opacity: 0.7;
 }
+/* Dumb checklist (v1): zone headers + checkboxes */
+.zone-header {
+  background: var(--bg);
+  padding: 14px 16px 6px;
+  font-size: 0.85em;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-light);
+  border-bottom: 1px solid var(--border);
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card-bg);
+  padding: 14px 16px;
+  font-size: 1.15em;
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+}
+
+.check-row input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  accent-color: var(--primary);
+  cursor: pointer;
+  margin: 0;
+}
+
+.check-row .item-name {
+  flex: 1;
+}
+
+.check-row.done {
+  background: #f7fafc;
+}
+
+.check-row.done .item-name {
+  text-decoration: line-through;
+  color: var(--text-light);
+}
